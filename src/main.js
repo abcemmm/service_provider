@@ -369,6 +369,98 @@ Vue.prototype.convertCurrency = function(money) {
 };
 
 
+function getLatestToken() {
+  try {
+    return sessionStorage.getItem("tokens") || "";
+  } catch (e) {
+    return "";
+  }
+}
+
+function resetDifyConversationStorage() {
+  try {
+    const keysToRemove = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key) continue;
+      if (/dify|chatbot|conversation/i.test(key)) {
+        keysToRemove.push(key);
+      }
+    }
+    keysToRemove.forEach((k) => localStorage.removeItem(k));
+
+    const ssKeysToRemove = [];
+    for (let i = 0; i < sessionStorage.length; i++) {
+      const key = sessionStorage.key(i);
+      if (!key) continue;
+      if (/dify|chatbot|conversation/i.test(key)) {
+        ssKeysToRemove.push(key);
+      }
+    }
+    ssKeysToRemove.forEach((k) => sessionStorage.removeItem(k));
+  } catch (e) {
+    // noop
+  }
+}
+
+function cleanupDify() {
+  try {
+    if (window.difyChatbot) {
+      if (window.difyChatbot.destroy) {
+        window.difyChatbot.destroy();
+      }
+      if (window.difyChatbot.unmount) {
+        window.difyChatbot.unmount();
+      }
+      delete window.difyChatbot;
+    }
+    if (window.embedChatbot) {
+      delete window.embedChatbot;
+    }
+    const selectors = [
+      '#dify-chatbot-bubble-button',
+      '[id*="dify-chatbot"]',
+      '[class*="dify-chatbot"]',
+      'iframe[src*="dify"]',
+    ];
+    selectors.forEach((selector) => {
+      const elements = document.querySelectorAll(selector);
+      elements.forEach((element) => element.remove());
+    });
+    const script = document.getElementById("dify-chatbot-script");
+    if (script) {
+      script.remove();
+    }
+  } catch (e) {
+    // noop
+  }
+}
+
+function ensureDifyConfigObject() {
+  if (!window.difyChatbotConfig) {
+    window.difyChatbotConfig = {};
+  }
+  if (!window.difyChatbotConfig.inputs) {
+    window.difyChatbotConfig.inputs = {};
+  }
+}
+
+function reinitDifyIfTokenChanged() {
+  try {
+    ensureDifyConfigObject();
+    const currentToken = getLatestToken();
+    const configToken = window.difyChatbotConfig.inputs.token || "";
+    if (currentToken !== configToken) {
+      window.difyChatbotConfig.inputs.token = currentToken;
+      resetDifyConversationStorage();
+      cleanupDify();
+      loadDifyScript();
+    }
+  } catch (e) {
+    // noop
+  }
+}
+
 function initDifyChatbot() {
   // console.log("开始全局初始化 Dify 聊天机器人...");
 
@@ -389,7 +481,7 @@ function initDifyChatbot() {
       // conversation_id: 'YOU CAN DEFINE CONVERSATION ID HERE, IT MUST BE A VALID UUID',
     },
     inputs: {
-      token: sessionStorage.getItem("tokens"),
+      token: getLatestToken(),
     },
   };
 
@@ -411,6 +503,8 @@ function loadDifyScript() {
   script.onload = () => {
     console.log("Dify 聊天机器人全局加载成功");
     // 脚本加载成功后，设置路由监听和初始状态检查
+    // 确保脚本加载后立即对齐最新的 token
+    reinitDifyIfTokenChanged();
     setupChatbotVisibility();
   };
 
@@ -424,12 +518,16 @@ function loadDifyScript() {
 // 设置聊天机器人显示/隐藏逻辑
 function setupChatbotVisibility() {
   // 检查当前路由并设置初始显示状态
+  // 进入前，确保 token 同步；如 token 变化会自动清理历史会话
+  reinitDifyIfTokenChanged();
   checkAndToggleChatbot();
   
   // 监听路由变化
   router.afterEach((to, from) => {
     // 路由变化后检查并切换聊天机器人显示状态
     setTimeout(() => {
+      // 若账号切换导致 token 变化，则清理历史会话并重建 Dify 实例
+      reinitDifyIfTokenChanged();
       checkAndToggleChatbot();
     }, 100); // 延迟一下确保DOM更新
   });
