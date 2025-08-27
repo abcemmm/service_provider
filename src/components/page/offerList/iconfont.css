@@ -1,0 +1,29 @@
+@font-face {font-family: "iconfont";
+  src: url('iconfont.eot?t=1578365617604'); /* IE9 */
+  src: url('iconfont.eot?t=1578365617604#iefix') format('embedded-opentype'), /* IE6-IE8 */
+  url('data:application/x-font-woff2;charset=utf-8;base64,d09GMgABAAAAAAS0AAsAAAAACXQAAARmAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHEIGVgCDHAqGHIU1ATYCJAMQCwoABCAFhG0HWRs4CMgehXEbHRqVysr+yX0EX2O/fXf3TdAkSTQyVJ+OTzcJiQQhwXQ6JVKaTvcS+P9/U++DtAdoqs7MKq4JNYVa7FAqpluSqVk6lT/R78X//xwzXSQOLP8qXaKaunm0N8BRtA6s8qr07PhAQhjPAeyG1fTTBJomLIU2Y5IkQCiMXYG4rqooASLlVGpIoW6pllwsEA+gp56GsLsA7v2/jz/wCAIklQzGwa3T6HII+9z+VYd3/u+U7yJANZwf3DUyFoFCnJcGD+FhZhGuqSwXWQbq6hJDzd36qvtPqbdirJv/8ghJJqpgGNsUdsmQD0xl8wg+b/FIfOqcMokupjpJjL55n7SODXP3IvZI0kcktkxtoYZXdKoNDJ4+laAuTSwC8DLDGIxoRSjq2bMs6FRvR+iabpl6m1ZrdXmGAeSoulNYp5NSckpJfbi48+RppN0zskuy7tzIha7zw2dbhjUIrd49n4LbFZQ48X5q604bbNWueYY79tijrh3bAB4feomPP3bCNzzxNTz2yBFKlRoiMabKGXmFjFmWdfUpvUkXPXJmgXSqZWusmANo80yLZoXFTBQLLtdaZ0nVaktfv2xWink0WVGMZquFhAnkTQySzcjn6lertYxmoz5q+KmhhyJ5xWO0Gp9H2svkGbMzZDyR29icSyYkpBLziJYWIi+RP4HMbW7MJc71Fvj9iMFehPrGqiIi9ZILapNlxPQkJSP5CPny5XKCU0ZNThOy1HNJVtYcZ20spaUNxtibGPM4eMVu8ix5SnQmLDWMPEMusUvCUsLOiH7n9L/9K6fEiYniU/qexb+LPfV/EydPkWdv6mCJ0M6ZR4/OODq6xVVXfmZKnJ3pL/tp/yE0OJIxvY2Y0OhtrsYSCfjcRXbdtLES9k42oFa0f41p4+H3yY4Fbq+tdhaj9ynLNszJNZTO7/t1xs2LqTkcNLfb9XnIT9UOK/fV2/CBo0cHsGJYwy5kFnz5kqfXQO422026ecasTMmO6/HmOO+eOHzVnTsr8T7symbbHmIUVAD/ued5LskH2AwA+cZ/BEKQntSoyDjoH2EgUns+AswPkZH/At2U/4gKVv1MKrCtqBrDVYqstZVaqDhNlEhomh5+oQKD3g5hHoFThHpKxUFSMw5Z3SSyYBehomUJqupWoGlB7PWWITxcFBKY10dA6DsASdczZH33kAX7BipGfYOqfuDQdBDmd2yZjioqkmdLBLacLm2iq8qUCs7yCFRQn8FW1MlK+KTGJzMsX1sVp91d3LL5WFbB8kMcqa2v8BAEjuZ4pZyOIZ7HymRKWsUrq9kywaVSEFQBrq5c2Se5lCnlQNnAY5UQsMrRSjWhVSmjpMC53QVU7vczsCrUkSnB17RUpBksXq2qxWnuXLgByFijAmq5lOW16lXwIBBw9DYOT0mOFkP6WTIzo0RTla+rxiojcFHZIaUSwJXqxKFGl+nN8js8Ak3G0hIYwpEI6UFn5yB/WKKokLGRSlWTUaqDOxvwAAAAAA==') format('woff2'),
+  url('iconfont.woff?t=1578365617604') format('woff'),
+  url('iconfont.ttf?t=1578365617604') format('truetype'), /* chrome, firefox, opera, Safari, Android, iOS 4.2+ */
+  url('iconfont.svg?t=1578365617604#iconfont') format('svg'); /* iOS 4.1- */
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-RectangleCopy:before {
+  content: "\e6a6";
+}
+
+.icon-RectangleCopy1:before {
+  content: "\e6c9";
+}
+
+.icon-RectangleCopy2:before {
+  content: "\e6d5";
+}
+

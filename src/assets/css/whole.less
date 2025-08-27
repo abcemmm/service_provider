@@ -1,0 +1,245 @@
+.whole_head {
+  line-height: 40px;
+  height: 40px;
+  padding-left: 20px;
+}
+.whole_head .whole_head_button{
+  display: inline-block;
+  color: #3F51B5;
+  margin-right: 20px;
+  cursor: pointer;
+}
+.whole_head .danger{
+  color: #F00F0F;
+}
+.whole_head .danger svg{
+  color: #F00F0F;
+}
+.whole_head .disabled{
+  color: #999;
+  cursor: not-allowed;
+}
+.whole_head .dropdown{
+  margin-right: 20px;
+}
+.whole_head .icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  fill: currentColor;
+  overflow: hidden;
+  color: #A6A6A6;
+  font-size: 16px;
+  vertical-align: top;
+  margin-top: 12px;
+}
+.whole_head .el-dropdown-link {
+  cursor: pointer;
+  color: #06c;
+  font-size: 12px;
+}
+
+.whole_head .reset {
+  margin: 10px;
+  font-size: 20px;
+  color: #939393;
+}
+
+.whole_head .filtration {
+  float: right;
+  margin-right: 10px;
+  cursor: pointer;
+  height: 100%;
+}
+
+.whole_head .filtration i {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  background: url("../../img/filtration.png") no-repeat;
+  background-size: 100% 100%;
+  vertical-align: top;
+  margin-right: 6px;
+  margin-top: 11px;
+}
+
+.whole_head .filtration a {
+  color: #939393;
+  font-size: 12px;
+}
+
+.whole_box {
+  width: 328px;
+  position: fixed;
+  top: 115px;
+  right: 20px;
+  background: #fff;
+  z-index: 1000;
+  animation-duration: 0.1s;
+  animation-fill-mode: both;
+  animation-name: fadeInRight;
+  border: 1px solid #DCDFE6;
+}
+
+.whole_box .box_title {
+  padding: 10px 10px;
+  overflow: hidden;
+}
+
+.whole_box .box_title span {
+  float: left;
+  font-family: "SourceHanSansSC-regular";
+  font-size: 16px;
+  color: #A6A6A6;
+}
+
+.whole_box .box_title i {
+  float: right;
+  font-size: 16px;
+  cursor: pointer;
+  color: #A6A6A6;
+}
+
+.whole_box .box_conter {
+  padding: 0 10px 0 10px;
+  overflow: auto;
+}
+
+.whole_box .box_conter >div{
+  position: relative;
+}
+
+@media screen and (max-width: 1000px) {
+  .whole_box .box_conter {
+    height: 350px;
+    overflow-y: scroll;
+  }
+}
+
+.whole_box .box_conter p {
+  color: #8A7F7F;
+  font-size: 12px;
+  margin: 10px 0;
+}
+
+.whole_box .box_conter .box_invoice {
+  width: 100%;
+  overflow: hidden;
+}
+
+.whole_box .box_conter .box_invoice .box_left {
+  float: left;
+  width: 48%;
+}
+
+.whole_box .box_conter .box_invoice .box_right {
+  float: right;
+  width: 48%;
+}
+
+.whole_box .box_conter .el-input__inner {
+  border-radius: 3px 3px 3px 3px;
+  color: #666;
+  font-size: 12px;
+  text-align: left;
+  font-family: Roboto;
+  border: 1px solid #3f51b5;
+}
+
+.whole_box .box_conter .el-date-picker {
+  width: 294px;
+}
+
+.whole_box .box_conter .el-popper[x-placement^="bottom"] {
+  width: 256px;
+}
+
+.whole_box .box_conter .el-popper[x-placement^=top] {
+  left: 1600px !important;
+}
+
+.whole_box .box_button {
+  width: 100%;
+  height: 40px;
+  border-top: 1px solid #edeff0;
+  position: absolute;
+  bottom: 0;
+  background: white;
+}
+
+.whole_box .box_button button {
+  width: 71px;
+  height: 30px;
+  line-height: 28px;
+  color: #fff;
+  background: #FF9800;
+  position: absolute;
+  right: 100px;
+  top: 5px;
+  cursor: pointer;
+  border: 1px solid #bbbbbb;
+  border-radius: 2px;
+  font-size: 12px;
+}
+
+.whole_box .box_button button:nth-child(2) {
+  border: 1px solid #bbbbbb;
+  background-color: #3F51B5;
+  position: absolute;
+  right: 15px;
+  color: #fff;
+}
+
+.title_right {
+  float: right;
+  line-height: 40px;
+  .filtration {
+    float: left;
+    margin-right: 20px;
+    cursor: pointer;
+    height: 100%;
+    i {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      background: url("../../assets/img/filtration.png") no-repeat;
+      vertical-align:middle;
+      margin-right: 6px;
+    }
+    a {
+      color: #939393;
+      font-size: 14px;
+      margin-left: 5px;
+    }
+  }
+  b {
+    display: inline-block;
+    width: 1px;
+    height: 22px;
+    background-color: #000;
+    opacity: 0.3;
+    float: left;
+    margin-right: 22px;
+    margin-top: 9px;
+  }
+  .reset {
+    float: left;
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    // background: url("../img/rest.png") no-repeat;
+    margin-top: 9px;
+    margin-right: 20px;
+    cursor: pointer;
+  }
+  .help {
+    float: left;
+    // background: url("../img/help.png") no-repeat;
+    margin-top: 9px;
+    margin-right: 20px;
+    cursor: pointer;
+  }
+}
+.money_color {
+  color: #f64218;
+}
