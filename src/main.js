@@ -396,6 +396,9 @@ function initDifyChatbot() {
   loadDifyScript();
 }
 
+// 将 initDifyChatbot 函数暴露到全局作用域
+window.initDifyChatbot = initDifyChatbot;
+
 function loadDifyScript() {
   // 检查是否已经加载过脚本
   if (document.getElementById("dify-chatbot-script")) {
