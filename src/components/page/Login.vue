@@ -232,6 +232,10 @@ export default {
             }
             var serviceMenu = res.result.service_menu;
             localStorage.setItem("serviceMenu", JSON.stringify(serviceMenu));
+            
+            // 清理旧的会话状态，避免切换账号后的会话冲突
+            this.clearChatbotSession();
+            
             this.$router.push("/manage");
           } else {
             this.$notify.error({
@@ -264,6 +268,35 @@ export default {
     },
     enter() {
       window.location.href = "http://c.shenhexin.com/loginterrace/";
+    },
+    
+    // 清理 chatbot 会话状态
+    clearChatbotSession() {
+      try {
+        // 清理 localStorage 中的会话相关数据
+        const keysToRemove = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key && (key.includes('dify') || key.includes('conversation'))) {
+            keysToRemove.push(key);
+          }
+        }
+        keysToRemove.forEach(key => localStorage.removeItem(key));
+        
+        // 清理 sessionStorage 中的会话相关数据
+        const sessionKeysToRemove = [];
+        for (let i = 0; i < sessionStorage.length; i++) {
+          const key = sessionStorage.key(i);
+          if (key && (key.includes('dify') || key.includes('conversation'))) {
+            sessionKeysToRemove.push(key);
+          }
+        }
+        sessionKeysToRemove.forEach(key => sessionStorage.removeItem(key));
+        
+        console.log("已清理 chatbot 会话状态");
+      } catch (error) {
+        console.error("清理 chatbot 会话状态时出错:", error);
+      }
     },
   },
 };

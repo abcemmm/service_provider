@@ -396,12 +396,84 @@ export default {
       const configToken = window.difyChatbotConfig.inputs.token;
       
       if (currentToken !== configToken) {
-        // console.log("Token不匹配，需要刷新页面");
-        this.refreshPageWithDify();
+        // console.log("Token不匹配，需要刷新chatbot配置");
+        this.updateChatbotToken(currentToken);
       } else {
         // console.log("Token匹配，无需刷新");
+      }
+    },
+
+    // 更新 chatbot token 配置
+    updateChatbotToken(newToken) {
+      try {
+        // 更新全局配置中的 token
+        if (window.difyChatbotConfig) {
+          window.difyChatbotConfig.inputs.token = newToken;
+          console.log("已更新 chatbot token 配置");
+        }
+        
+        // 清理旧的会话状态，避免 "Conversation Not Exists" 错误
+        this.cleanupDifySession();
+        
+        // 重新初始化 chatbot 实例
+        this.reinitializeChatbot();
+      } catch (error) {
+        console.error("更新 chatbot token 时出错:", error);
+        // 如果更新失败，回退到页面刷新
+        this.refreshPageWithDify();
+      }
+    },
+
+    // 清理 Dify 会话状态
+    cleanupDifySession() {
+      try {
+        // 清理 localStorage 中的会话相关数据
+        const keysToRemove = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key && (key.includes('dify') || key.includes('conversation'))) {
+            keysToRemove.push(key);
+          }
+        }
+        keysToRemove.forEach(key => localStorage.removeItem(key));
+        
+        // 清理 sessionStorage 中的会话相关数据
+        const sessionKeysToRemove = [];
+        for (let i = 0; i < sessionStorage.length; i++) {
+          const key = sessionStorage.key(i);
+          if (key && (key.includes('dify') || key.includes('conversation'))) {
+            sessionKeysToRemove.push(key);
+          }
+        }
+        sessionKeysToRemove.forEach(key => sessionStorage.removeItem(key));
+        
+        console.log("已清理 Dify 会话状态");
+      } catch (error) {
+        console.error("清理 Dify 会话状态时出错:", error);
+      }
+    },
+
+    // 重新初始化 chatbot
+    reinitializeChatbot() {
+      try {
+        // 先清理现有实例
+        this.cleanupDify();
+        
+        // 等待清理完成后重新初始化
+        setTimeout(() => {
+          if (window.initDifyChatbot && typeof window.initDifyChatbot === 'function') {
+            window.initDifyChatbot();
+            console.log("重新初始化 chatbot 成功");
+          } else {
+            console.warn("initDifyChatbot 函数不存在，回退到页面刷新");
+            this.refreshPageWithDify();
+          }
+        }, 100);
+      } catch (error) {
+        console.error("重新初始化 chatbot 时出错:", error);
+        this.refreshPageWithDify();
+      }
     }
-  }
   },
   computed: {
     news_count() {
